@@ -8,6 +8,7 @@ use App\Models\Product;
 use App\Models\Supplier;
 use App\Models\Supply;
 use App\Models\User;
+use App\Services\ProductImages;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Carbon;
 
@@ -157,5 +158,9 @@ class DatabaseSeeder extends Seeder
                 'received_at' => $i < 2 ? now()->subDays(10) : null,
             ]);
         }
+
+        // 7) Суреттер: database/seeders/images қалтасынан автоматты түрде қосу
+        [$attached] = app(ProductImages::class)->import();
+        $this->command?->info('Тауар суреттері қосылды: '.count($attached));
     }
 }
